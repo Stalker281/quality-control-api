@@ -1,0 +1,44 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Установить зависимости",
+      "type": "shell",
+      "command": "pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "Запустить всё",
+      "type": "shell",
+      "command": "docker compose up -d db && uvicorn qc_api.main:app --reload --app-dir src",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Остановить всё",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Тесты",
+      "type": "shell",
+      "command": "pytest -v",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Линтер",
+      "type": "shell",
+      "command": "ruff check src tests && black --check src tests",
+      "problemMatcher": []
+    },
+    {
+      "label": "Миграция БД",
+      "type": "shell",
+      "command": "alembic upgrade head",
+      "problemMatcher": []
+    }
+  ]
+}

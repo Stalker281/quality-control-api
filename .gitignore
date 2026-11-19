@@ -1,0 +1,30 @@
+# Окружение
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Базы данных
+*.sqlite3
+
+# IDE
+.idea/
+*.swp
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Данные (большие, не для git)
+data/raw/
+data/processed/
+
+# Логи
+*.log
