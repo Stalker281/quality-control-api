@@ -1,29 +1,26 @@
-"""Pydantic-схемы: контракт API (совпадает с тем, что ждёт 1С)."""
+"""Pydantic-схемы: контракт API."""
 from datetime import datetime
+
 from pydantic import BaseModel, Field
 
 
-class BBox(BaseModel):
-    x: int
-    y: int
-    w: int
-    h: int
-
-
-class Defect(BaseModel):
+class DefectOut(BaseModel):
     type: str = Field(..., description="scratch | spot")
     confidence: float = Field(..., ge=0, le=1)
     area_px: float
-    bbox: BBox
+    bbox_x: int
+    bbox_y: int
+    bbox_w: int
+    bbox_h: int
 
 
 class AnalysisResult(BaseModel):
-    id: str
+    id: int
     image_id: str
     processed_at: datetime
-    verdict: str = Field(..., description="defect | ok")
-    defects: list[Defect] = []
-    overall_confidence: float = Field(0.0, ge=0, le=1)
+    verdict: str = Field(..., description="ok | defect | review")
+    overall_confidence: float
+    defects: list[DefectOut] = []
 
 
 class ResultsResponse(BaseModel):
