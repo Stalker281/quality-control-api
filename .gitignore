@@ -25,6 +25,7 @@ Thumbs.db
 # Данные (большие, не для git)
 data/raw/
 data/processed/
+data/
 
 # Логи
 *.log
