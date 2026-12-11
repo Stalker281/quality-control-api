@@ -1,0 +1,24 @@
+Table results {
+  id int [pk, increment]
+  image_id varchar(100) [unique, not null]
+  processed_at datetime [not null]
+  verdict varchar(20) [not null]
+  overall_confidence float
+}
+Table defects {
+  id int [pk, increment]
+  result_id int [not null, ref: > results.id]
+  type varchar(20) [not null]
+  confidence float
+  area_px float
+  bbox_x int
+  bbox_y int
+  bbox_w int
+  bbox_h int
+}
+Table rejections {
+  id int [pk, increment]
+  filename varchar(255)
+  reason varchar(255)
+  created_at datetime
+}
