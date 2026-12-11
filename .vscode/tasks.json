@@ -39,6 +39,16 @@
       "type": "shell",
       "command": "alembic upgrade head",
       "problemMatcher": []
+    },
+    {
+      "label": "Docker: запуск",
+      "type": "shell",
+      "command": "docker compose up -d"
+    },
+    {
+      "label": "Docker: остановка",
+      "type": "shell",
+      "command": "docker compose down"
     }
   ]
 }
