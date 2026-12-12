@@ -23,6 +23,7 @@ venv/
 Thumbs.db
 
 # Данные (большие, не для git)
+data/
 data/raw/
 data/processed/
 
