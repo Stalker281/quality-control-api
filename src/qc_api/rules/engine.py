@@ -22,7 +22,12 @@ def load_rules(path: Path | None = None) -> dict:
 def classify(defects: list[dict], rules: dict) -> Verdict:
     if not defects:
         return Verdict(verdict="ok", confidence=1.0, defects=[])
-    best = max(d["confidence"] for d in defects)
+
+    # Уверенность с учётом веса типа дефекта
+    weights = {code: cfg.get("weight", 1.0)
+               for code, cfg in rules.get("defects", {}).items()}
+    best = max(d["confidence"] * weights.get(d["type"], 1.0) for d in defects)
+
     cfg = rules.get("verdict", {})
     if best >= cfg.get("defect_confidence", 0.6):
         verdict = "defect"

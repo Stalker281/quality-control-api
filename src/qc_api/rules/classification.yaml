@@ -1,12 +1,12 @@
 # Пороги и правила классификации дефектов
 defects:
   scratch:
-    min_length_px: 30
+    min_length_px: 15
     weight: 0.9
   spot:
     min_area_px: 50
     weight: 0.8
 
 verdict:
-  defect_confidence: 0.60   # >= -> "брак"
-  review_confidence: 0.35   # >= -> "на проверку", иначе "годен"
+  defect_confidence: 0.40   # >= -> "брак"
+  review_confidence: 0.25   # >= -> "на проверку", иначе "годен"

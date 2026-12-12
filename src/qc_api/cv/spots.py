@@ -1,9 +1,9 @@
-"""Детектор пятен: пороговая сегментация и анализ круглых контуров."""
+"""Детектор пятен: пороговая сегментация и анализ контуров."""
 import cv2
 import numpy as np
 
 
-def detect_spots(img: np.ndarray, min_area_px: int = 50, max_area_ratio: float = 0.2) -> list[dict]:
+def detect_spots(img: np.ndarray, min_area_px: int = 50, max_area_ratio: float = 0.6) -> list[dict]:
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     gray = cv2.GaussianBlur(gray, (7, 7), 0)
     _, th = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
@@ -18,7 +18,7 @@ def detect_spots(img: np.ndarray, min_area_px: int = 50, max_area_ratio: float =
             continue
         perimeter = cv2.arcLength(c, True)
         roundness = 4 * np.pi * area / (perimeter ** 2) if perimeter else 0
-        if roundness < 0.5:          # отсекаем вытянутые объекты (это царапины)
+        if roundness < 0.4:          # отсекаем вытянутые объекты (это царапины)
             continue
         x, y, bw, bh = cv2.boundingRect(c)
         defects.append({
