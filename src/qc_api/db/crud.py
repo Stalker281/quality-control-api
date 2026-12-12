@@ -31,7 +31,9 @@ def create_result(
     return result
 
 
-def get_results_since(session: Session, since: datetime | None = None, limit: int = 100) -> list[Result]:
+def get_results_since(
+    session: Session, since: datetime | None = None, limit: int = 100
+) -> list[Result]:
     """Выдать результаты, начиная с указанного времени (для 1С)."""
     stmt = select(Result).order_by(Result.processed_at)
     if since is not None:
