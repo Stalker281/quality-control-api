@@ -1,7 +1,7 @@
 # Пороги и правила классификации дефектов
 defects:
   scratch:
-    min_length_px: 15
+    min_length_px: 12
     weight: 0.9
   spot:
     min_area_px: 50

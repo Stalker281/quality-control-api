@@ -8,7 +8,7 @@ def make_clean(width: int = 400, height: int = 300, value: int = 200) -> np.ndar
 
 
 def add_scratch(img, x=50, y=100, length=150):
-    cv2.line(img, (x, y), (x + length, y + 20), (30, 30, 30), 2)
+    cv2.line(img, (x, y), (x + length, y + 20), (30, 30, 30), 3)
     return img
 
 
