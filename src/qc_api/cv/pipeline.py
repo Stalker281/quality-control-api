@@ -1,5 +1,4 @@
 """Пайплайн анализа изображения: препроцессинг -> детекторы."""
-import numpy as np
 
 from qc_api.cv.preprocess import load_image
 from qc_api.cv.scratches import detect_scratches
