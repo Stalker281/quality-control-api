@@ -1,6 +1,7 @@
 """HTTP-маршруты API."""
 from datetime import datetime
 from qc_api.rules.engine import load_rules
+from sqlalchemy.exc import IntegrityError
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
@@ -56,8 +57,12 @@ async def analyze(
         row = process_image(session, image_id=image_id, data=data)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
+    except IntegrityError:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Изображение с идентификатором '{image_id}' уже обработано",
+        )
     return _to_out(row)
-
 
 @router.get("/results", response_model=ResultsResponse, tags=["results"])
 def get_results(
