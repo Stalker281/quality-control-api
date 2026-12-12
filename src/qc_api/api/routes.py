@@ -1,5 +1,6 @@
 """HTTP-маршруты API."""
 from datetime import datetime
+from qc_api.rules.engine import load_rules
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
@@ -69,3 +70,20 @@ def get_results(
         results=results,
         next_since=results[-1].processed_at if results else None,
     )
+
+DEFECT_NAMES = {"scratch": "Царапина", "spot": "Пятно"}
+
+
+@router.get("/types", tags=["reference"])
+def get_types() -> list[dict]:
+    """Справочник типов дефектов для 1С."""
+    rules = load_rules()
+    result = []
+    for code, cfg in rules.get("defects", {}).items():
+        result.append({
+            "code": code,
+            "name": DEFECT_NAMES.get(code, code),
+            "min_length_px": cfg.get("min_length_px"),
+            "min_area_px": cfg.get("min_area_px"),
+        })
+    return result
