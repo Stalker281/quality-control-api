@@ -12,6 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # код — после зависимостей
 COPY src ./src
 COPY tests ./tests
+COPY scripts ./scripts
+COPY pytest.ini .
 
 ENV PYTHONPATH=/srv/src
 EXPOSE 8000
