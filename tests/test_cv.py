@@ -1,7 +1,6 @@
 """Тесты детекторов: размеры, типы дефектов и устойчивость к освещению."""
 from qc_api.cv.pipeline import analyze_image
 from tests.fixtures.generate import (
-    add_noise,
     add_scratch,
     add_spot,
     make_clean,
