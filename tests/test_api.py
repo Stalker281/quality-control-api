@@ -62,3 +62,22 @@ def test_analyze_rejects_bad_type():
         assert resp.status_code == 415
     finally:
         app.dependency_overrides.clear()
+
+def test_analyze_rejects_too_large_file():
+    """Файл больше лимита -> 413."""
+    from qc_api.config import settings
+
+    limit = settings.upload_max_mb * 1024 * 1024
+    big = b"\x89PNG\r\n\x1a\n" + b"0" * (limit + 1024)
+
+    session = make_session()
+    app.dependency_overrides[get_session] = lambda: session
+    try:
+        resp = client.post(
+            "/analyze",
+            data={"image_id": "too_big"},
+            files={"file": ("big.png", big, "image/png")},
+        )
+        assert resp.status_code == 413
+    finally:
+        app.dependency_overrides.clear()
